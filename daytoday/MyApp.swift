@@ -1,9 +1,15 @@
 import SwiftUI
+import SwiftData
 
 @main struct MyApp: App {
+    init() {
+        FontRegistry.registerBundledFonts()
+    }
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
         }
+        .modelContainer(AppStore.container)
     }
 }
